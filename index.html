@@ -3,221 +3,358 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AEAL | 연구실 홈페이지</title>
+  <title>전남대 건축음향연구실 | ARCHITECTURAL & ENVIRONMENTAL ACOUSTICS LABORATORY</title>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --accent: #2563eb;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --accent-blue: #3b5998;
+      --box-bg: #2b2b2b;
+      --border-light: #e5e5e5;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: #ffffff;
       line-height: 1.65;
     }
+
+    /* 상단 헤더 및 타이틀 */
     header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .nav {
-      max-width: 1040px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 48px 20px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .site-title {
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      line-height: 1.45;
+      color: #111111;
+      margin-bottom: 28px;
+      word-break: keep-all;
+    }
+
+    /* 상단 내비게이션 메뉴 */
+    nav ul {
+      list-style: none;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 28px;
     }
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
+
+    nav a {
       text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+      transition: color 0.2s, border-color 0.2s;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
     }
-    .nav-links a {
-      margin-left: 20px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.95rem;
+
+    nav a:hover,
+    nav a.active {
+      color: #000000;
+      border-bottom: 2px solid #333333;
+      font-weight: 600;
     }
-    .nav-links a:hover { color: var(--accent); }
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
-      padding: 72px 24px;
-      text-align: center;
-    }
-    .hero h1 { font-size: 2.2rem; margin-bottom: 14px; }
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto;
-      color: #cbd5e1;
-      font-size: 1.05rem;
-    }
+
+    /* 메인 컨테이너 */
     main {
-      max-width: 1040px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 48px 24px;
+      padding: 40px 20px 80px;
     }
-    section { margin-bottom: 56px; }
-    h2 {
-      font-size: 1.5rem;
-      color: var(--primary);
-      margin-bottom: 20px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
+
+    /* 섹션 전환 제어 (단일 파일에서도 각 메뉴 내용 확인 가능) */
+    .page-section {
+      display: none;
     }
-    .grid {
+    .page-section.active {
+      display: block;
+    }
+
+    /* HOME 2단 레이아웃 */
+    .home-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 40px;
+      align-items: start;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+
+    .intro-text {
+      font-size: 0.96rem;
+      color: #333333;
+      margin-bottom: 22px;
     }
-    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f172a; }
-    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
-    .pub-list { list-style: none; }
-    .pub-list li {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
+
+    /* 대학원 및 학부 연구원 모집 다크 박스 */
+    .recruit-box {
+      background-color: var(--box-bg);
+      color: #ffffff;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      font-size: 0.94rem;
+      line-height: 1.75;
     }
-    .pub-title { font-weight: 700; color: #0f172a; display: block; }
-    .pub-meta { font-size: 0.9rem; color: var(--muted); }
-    .badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--primary);
-      font-size: 0.78rem;
+
+    .recruit-box strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-right: 6px;
     }
+
+    /* 연락처 및 연구실 소개 PDF 링크 */
+    .contact-list {
+      list-style: none;
+      font-size: 0.94rem;
+      margin-bottom: 28px;
+      color: #333333;
+    }
+
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .contact-list a {
+      color: #2b6cb0;
+      text-decoration: underline;
+    }
+
+    .contact-list a:hover {
+      color: #1a365d;
+    }
+
+    /* NEWS 영역 */
+    .news-block h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .news-list {
+      list-style: none;
+      font-size: 0.93rem;
+      color: #333333;
+    }
+
+    .news-list li {
+      margin-bottom: 6px;
+    }
+
+    /* 우측 대표 이미지 영역 */
+    .hero-image-wrap {
+      width: 100%;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #dddddd;
+    }
+
+    /* 서브 메뉴 기본 스타일 (추후 내용 채우기 용도) */
+    .sub-content h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sub-content p, .sub-content li {
+      font-size: 0.95rem;
+      color: #333333;
+      margin-bottom: 10px;
+    }
+
+    .sub-content ul {
+      padding-left: 20px;
+    }
+
+    /* 푸터 */
     footer {
-      background: #0f172a;
-      color: #94a3b8;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      color: #777777;
       text-align: center;
-      padding: 28px 24px;
-      font-size: 0.9rem;
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 768px) {
+      .site-title {
+        font-size: 1.2rem;
+        letter-spacing: 0.08em;
+      }
+      nav ul {
+        gap: 16px;
+      }
+      .home-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- 상단 타이틀 및 메뉴 -->
   <header>
-    <nav class="nav">
-      <a href="#" class="logo">AEAL Lab</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#members">Members</a>
-        <a href="#publications">Publications</a>
-        <a href="#contact">Contact</a>
-      </div>
+    <h1 class="site-title">
+      ***전남대 건축음향연구실*** ARCHITECTURAL &amp; ENVIRONMENTAL ACOUSTICS LABORATORY
+    </h1>
+    <nav>
+      <ul>
+        <li><a class="nav-link active" data-target="home">HOME</a></li>
+        <li><a class="nav-link" data-target="people">PEOPLE</a></li>
+        <li><a class="nav-link" data-target="research">RESEARCH FIELD</a></li>
+        <li><a class="nav-link" data-target="project">PROJECT</a></li>
+        <li><a class="nav-link" data-target="publication">PUBLICATION</a></li>
+        <li><a class="nav-link" data-target="news">NEWS</a></li>
+        <li><a class="nav-link" data-target="class">CLASS</a></li>
+      </ul>
     </nav>
   </header>
 
-  <section class="hero">
-    <h1>Architectural Environment &amp; Analytics Lab</h1>
-    <p>건축환경 성능 예측, 데이터 기반 설비 제어 및 지속가능한 건축 환경을 연구합니다.</p>
-  </section>
-
+  <!-- 본문 영역 -->
   <main>
-    <section id="about">
-      <h2>About Us</h2>
-      <div class="card">
-        <p>
-          우리 연구실은 실내외 건축환경의 쾌적성과 에너지 효율을 동시에 높이기 위해
-          실험 측정, 물리 시뮬레이션, 그리고 머신러닝 기반 예측 모델을 결합한 연구를 수행하고 있습니다.
-        </p>
-      </div>
-    </section>
+    <!-- 1. HOME 탭 -->
+    <section id="home" class="page-section active">
+      <div class="home-grid">
+        <!-- 좌측 컬럼 -->
+        <div class="left-col">
+          <p class="intro-text">
+            This is Architectural &amp; Environmental Acoustics Laboratory (AEAL) in Chonnam National University
+          </p>
 
-    <section id="research">
-      <h2>Research Areas</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>01. 실내환경 및 열쾌적</h3>
-          <p>온열환경, 실내공기질(IAQ) 모니터링 및 재실자 중심 환경 평가 연구</p>
-        </div>
-        <div class="card">
-          <h3>02. 데이터 기반 예측 모델링</h3>
-          <p>현장 센서 데이터와 통계·머신러닝 기법을 활용한 건물 성능 및 환경 예측</p>
-        </div>
-        <div class="card">
-          <h3>03. 건물 에너지 및 설비 최적화</h3>
-          <p>HVAC 시스템 운영 최적화 및 저에너지 건축물 설계·제어 기술 개발</p>
-        </div>
-      </div>
-    </section>
+          <div class="recruit-box">
+            <strong>대학원 및 학부 연구원 모집</strong>
+            건축음향(소음진동&amp;실내음향)분야에 관심있는<br />
+            학부생의 방문을 진심으로 환영합니다.<br />
+            - 장학금 및 생활보조금 지원<br />
+            - 공대2호관 208호(062-530-1631)
+          </div>
 
-    <section id="members">
-      <h2>Members</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>지도교수 (Principal Investigator)</h3>
-          <p><strong>홍길동 교수</strong><br />Ph.D. in Architectural Engineering<br />Email: professor@university.ac.kr</p>
+          <ul class="contact-list">
+            <li>-E-mail: <a href="mailto:jkryu@jnu.ac.kr">jkryu@jnu.ac.kr</a></li>
+            <li>-Introduction of LAB [<a href="./lab_intro.pdf" target="_blank">연구실 소개. pdf</a>]</li>
+          </ul>
+
+          <div class="news-block">
+            <h3>NEWS</h3>
+            <ul class="news-list">
+              <li>* 김도경 석박사통합과정: 한국음향학회 학술대회 우수논문발표상 수상(2024)</li>
+              <!-- 새로운 소식은 아래 줄에 같은 형식으로 추가하세요 -->
+            </ul>
+          </div>
         </div>
-        <div class="card">
-          <h3>대학원생 (Graduate Students)</h3>
-          <p>박사과정 / 석사과정 연구원 이름 및 관심 분야 기입</p>
-        </div>
-        <div class="card">
-          <h3>학부연구생 (Undergraduate Researchers)</h3>
-          <p>학부연구생 이름 및 프로젝트 주제 기입</p>
+
+        <!-- 우측 컬럼 (공연장 이미지) -->
+        <div class="hero-image-wrap">
+          <!-- GitHub 저장소에 concert_hall.jpg 파일을 함께 올리시면 표시됩니다 -->
+          <img src="./concert_hall.jpg" alt="Architectural & Environmental Acoustics Laboratory Concert Hall" />
         </div>
       </div>
     </section>
 
-    <section id="publications">
-      <h2>Selected Publications</h2>
-      <ul class="pub-list">
-        <li>
-          <span class="badge">2026</span>
-          <span class="pub-title">논문 제목 예시: Data-driven Prediction of Indoor Environmental Quality</span>
-          <span class="pub-meta">저자명 · Journal / Conference Name</span>
-        </li>
-        <li>
-          <span class="badge">2025</span>
-          <span class="pub-title">논문 제목 예시: Field Validation of Predictive Control for Building HVAC</span>
-          <span class="pub-meta">저자명 · Journal / Conference Name</span>
-        </li>
+    <!-- 2. PEOPLE 탭 -->
+    <section id="people" class="page-section sub-content">
+      <h2>PEOPLE</h2>
+      <p><strong>Professor</strong></p>
+      <ul>
+        <li>류종관 (Jongkwan RYU) - 전남대학교 건축학부 교수 (공대2호관 208호 / jkryu@jnu.ac.kr)</li>
+      </ul>
+      <p style="margin-top: 20px;"><strong>Researchers &amp; Students</strong></p>
+      <ul>
+        <li>석·박사통합과정 및 석사과정 연구원 명단을 여기에 입력하세요.</li>
       </ul>
     </section>
 
-    <section id="contact">
-      <h2>Contact &amp; Join Us</h2>
-      <div class="card">
-        <p><strong>주소:</strong> 대학교 공과대학 ○○관 ○○○호</p>
-        <p><strong>이메일:</strong> lab-contact@university.ac.kr</p>
-        <p style="margin-top: 8px;">대학원 진학 및 학부연구생 지원에 관심이 있는 학생은 이력서와 성적표(선택)를 첨부해 이메일로 문의해 주세요.</p>
-      </div>
+    <!-- 3. RESEARCH FIELD 탭 -->
+    <section id="research" class="page-section sub-content">
+      <h2>RESEARCH FIELD</h2>
+      <ul>
+        <li><strong>실내음향 (Room Acoustics):</strong> 콘서트홀, 강당 및 다목적 공간 음향 설계·시뮬레이션</li>
+        <li><strong>건축음향 및 차음 (Building Acoustics):</strong> 공동주택 바닥충격음 및 공기전달음 차단 성능 평가</li>
+        <li><strong>환경소음 및 심리음향 (Environmental Noise &amp; Psychoacoustics):</strong> 소음의 주관적 반응·성가심(Annoyance) 평가 및 데이터 기반 예측 모델링</li>
+      </ul>
+    </section>
+
+    <!-- 4. PROJECT 탭 -->
+    <section id="project" class="page-section sub-content">
+      <h2>PROJECT</h2>
+      <ul>
+        <li>진행 중 및 완료된 주요 연구과제 목록을 여기에 입력하세요.</li>
+      </ul>
+    </section>
+
+    <!-- 5. PUBLICATION 탭 -->
+    <section id="publication" class="page-section sub-content">
+      <h2>PUBLICATION</h2>
+      <ul>
+        <li>주요 SCI 및 KCI 학술지 게재 논문 목록을 여기에 입력하세요.</li>
+      </ul>
+    </section>
+
+    <!-- 6. NEWS 탭 -->
+    <section id="news" class="page-section sub-content">
+      <h2>NEWS</h2>
+      <ul>
+        <li>* 김도경 석박사통합과정: 한국음향학회 학술대회 우수논문발표상 수상(2024)</li>
+      </ul>
+    </section>
+
+    <!-- 7. CLASS 탭 -->
+    <section id="class" class="page-section sub-content">
+      <h2>CLASS</h2>
+      <ul>
+        <li>건축환경 (Architectural Environment)</li>
+        <li>건축음향학 특론</li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Architectural Environment &amp; Analytics Lab. All rights reserved.
+    &copy; Architectural &amp; Environmental Acoustics Laboratory (AEAL), Chonnam National University. All rights reserved.
   </footer>
 
+  <!-- 상단 메뉴 클릭 시 페이지 새로고침 없이 부드럽게 탭 전환 -->
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.page-section');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('data-target');
+
+        navLinks.forEach(l => l.classList.remove('active'));
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        link.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
-
