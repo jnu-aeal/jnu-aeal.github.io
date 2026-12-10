@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEAL | 연구실 홈페이지</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-links a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 72px 24px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 14px; }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    section { margin-bottom: 56px; }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f172a; }
+    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+    .pub-list { list-style: none; }
+    .pub-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .pub-title { font-weight: 700; color: #0f172a; display: block; }
+    .pub-meta { font-size: 0.9rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="logo">AEAL Lab</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#members">Members</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Architectural Environment &amp; Analytics Lab</h1>
+    <p>건축환경 성능 예측, 데이터 기반 설비 제어 및 지속가능한 건축 환경을 연구합니다.</p>
+  </section>
+
+  <main>
+    <section id="about">
+      <h2>About Us</h2>
+      <div class="card">
+        <p>
+          우리 연구실은 실내외 건축환경의 쾌적성과 에너지 효율을 동시에 높이기 위해
+          실험 측정, 물리 시뮬레이션, 그리고 머신러닝 기반 예측 모델을 결합한 연구를 수행하고 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research Areas</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>01. 실내환경 및 열쾌적</h3>
+          <p>온열환경, 실내공기질(IAQ) 모니터링 및 재실자 중심 환경 평가 연구</p>
+        </div>
+        <div class="card">
+          <h3>02. 데이터 기반 예측 모델링</h3>
+          <p>현장 센서 데이터와 통계·머신러닝 기법을 활용한 건물 성능 및 환경 예측</p>
+        </div>
+        <div class="card">
+          <h3>03. 건물 에너지 및 설비 최적화</h3>
+          <p>HVAC 시스템 운영 최적화 및 저에너지 건축물 설계·제어 기술 개발</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="members">
+      <h2>Members</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>지도교수 (Principal Investigator)</h3>
+          <p><strong>홍길동 교수</strong><br />Ph.D. in Architectural Engineering<br />Email: professor@university.ac.kr</p>
+        </div>
+        <div class="card">
+          <h3>대학원생 (Graduate Students)</h3>
+          <p>박사과정 / 석사과정 연구원 이름 및 관심 분야 기입</p>
+        </div>
+        <div class="card">
+          <h3>학부연구생 (Undergraduate Researchers)</h3>
+          <p>학부연구생 이름 및 프로젝트 주제 기입</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <ul class="pub-list">
+        <li>
+          <span class="badge">2026</span>
+          <span class="pub-title">논문 제목 예시: Data-driven Prediction of Indoor Environmental Quality</span>
+          <span class="pub-meta">저자명 · Journal / Conference Name</span>
+        </li>
+        <li>
+          <span class="badge">2025</span>
+          <span class="pub-title">논문 제목 예시: Field Validation of Predictive Control for Building HVAC</span>
+          <span class="pub-meta">저자명 · Journal / Conference Name</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact &amp; Join Us</h2>
+      <div class="card">
+        <p><strong>주소:</strong> 대학교 공과대학 ○○관 ○○○호</p>
+        <p><strong>이메일:</strong> lab-contact@university.ac.kr</p>
+        <p style="margin-top: 8px;">대학원 진학 및 학부연구생 지원에 관심이 있는 학생은 이력서와 성적표(선택)를 첨부해 이메일로 문의해 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Architectural Environment &amp; Analytics Lab. All rights reserved.
+  </footer>
+
+</body>
+</html>
+
