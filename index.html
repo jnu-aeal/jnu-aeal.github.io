@@ -1,360 +1,78 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>전남대 건축음향연구실 | ARCHITECTURAL & ENVIRONMENTAL ACOUSTICS LABORATORY</title>
-  <style>
-    :root {
-      --text-main: #222222;
-      --text-muted: #555555;
-      --accent-blue: #3b5998;
-      --box-bg: #2b2b2b;
-      --border-light: #e5e5e5;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Segoe UI", Roboto, Arial, sans-serif;
-      color: var(--text-main);
-      background-color: #ffffff;
-      line-height: 1.65;
-    }
-
-    /* 상단 헤더 및 타이틀 */
-    header {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 48px 20px 28px;
-      text-align: center;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .site-title {
-      font-size: 1.65rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      line-height: 1.45;
-      color: #111111;
-      margin-bottom: 28px;
-      word-break: keep-all;
-    }
-
-    /* 상단 내비게이션 메뉴 */
-    nav ul {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 28px;
-    }
-
-    nav a {
-      text-decoration: none;
-      font-size: 0.82rem;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
-      padding-bottom: 6px;
-      transition: color 0.2s, border-color 0.2s;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: #000000;
-      border-bottom: 2px solid #333333;
-      font-weight: 600;
-    }
-
-    /* 메인 컨테이너 */
-    main {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-    }
-
-    /* 섹션 전환 제어 (단일 파일에서도 각 메뉴 내용 확인 가능) */
-    .page-section {
-      display: none;
-    }
-    .page-section.active {
-      display: block;
-    }
-
-    /* HOME 2단 레이아웃 */
-    .home-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .intro-text {
-      font-size: 0.96rem;
-      color: #333333;
-      margin-bottom: 22px;
-    }
-
-    /* 대학원 및 학부 연구원 모집 다크 박스 */
-    .recruit-box {
-      background-color: var(--box-bg);
-      color: #ffffff;
-      padding: 20px 22px;
-      margin-bottom: 24px;
-      font-size: 0.94rem;
-      line-height: 1.75;
-    }
-
-    .recruit-box strong {
-      display: block;
-      font-size: 1rem;
-      margin-bottom: 4px;
-      font-weight: 700;
-    }
-
-    /* 연락처 및 연구실 소개 PDF 링크 */
-    .contact-list {
-      list-style: none;
-      font-size: 0.94rem;
-      margin-bottom: 28px;
-      color: #333333;
-    }
-
-    .contact-list li {
-      margin-bottom: 4px;
-    }
-
-    .contact-list a {
-      color: #2b6cb0;
-      text-decoration: underline;
-    }
-
-    .contact-list a:hover {
-      color: #1a365d;
-    }
-
-    /* NEWS 영역 */
-    .news-block h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      margin-bottom: 8px;
-      letter-spacing: 0.03em;
-    }
-
-    .news-list {
-      list-style: none;
-      font-size: 0.93rem;
-      color: #333333;
-    }
-
-    .news-list li {
-      margin-bottom: 6px;
-    }
-
-    /* 우측 대표 이미지 영역 */
-    .hero-image-wrap {
-      width: 100%;
-    }
-
-    .hero-image-wrap img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border: 1px solid #dddddd;
-    }
-
-    /* 서브 메뉴 기본 스타일 (추후 내용 채우기 용도) */
-    .sub-content h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .sub-content p, .sub-content li {
-      font-size: 0.95rem;
-      color: #333333;
-      margin-bottom: 10px;
-    }
-
-    .sub-content ul {
-      padding-left: 20px;
-    }
-
-    /* 푸터 */
-    footer {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 24px 20px 40px;
-      border-top: 1px solid var(--border-light);
-      font-size: 0.82rem;
-      color: #777777;
-      text-align: center;
-    }
-
-    /* 모바일 반응형 */
-    @media (max-width: 768px) {
-      .site-title {
-        font-size: 1.2rem;
-        letter-spacing: 0.08em;
-      }
-      nav ul {
-        gap: 16px;
-      }
-      .home-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전남대 건축음향연구실 | AEAL</title>
+  <meta name="description" content="전남대학교 건축음향연구실 (Architectural &amp; Environmental Acoustics Laboratory, AEAL) - 소음진동 및 실내음향 연구">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- 상단 타이틀 및 메뉴 -->
-  <header>
-    <h1 class="site-title">
-      ***전남대 건축음향연구실*** ARCHITECTURAL &amp; ENVIRONMENTAL ACOUSTICS LABORATORY
-    </h1>
-    <nav>
+  <header class="site-header">
+    <h1 class="site-title"><a href="index.html">
+      <span class="ko">***전남대 건축음향연구실***</span>
+      ARCHITECTURAL &amp; ENVIRONMENTAL ACOUSTICS LABORATORY
+    </a></h1>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <button class="nav-toggle" type="button" aria-expanded="false">☰ MENU</button>
       <ul>
-        <li><a class="nav-link active" data-target="home">HOME</a></li>
-        <li><a class="nav-link" data-target="people">PEOPLE</a></li>
-        <li><a class="nav-link" data-target="research">RESEARCH FIELD</a></li>
-        <li><a class="nav-link" data-target="project">PROJECT</a></li>
-        <li><a class="nav-link" data-target="publication">PUBLICATION</a></li>
-        <li><a class="nav-link" data-target="news">NEWS</a></li>
-        <li><a class="nav-link" data-target="class">CLASS</a></li>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="people.html">PEOPLE</a></li>
+        <li><a href="research.html">RESEARCH FIELD</a></li>
+        <li><a href="project.html">PROJECT</a></li>
+        <li><a href="publication.html">PUBLICATION</a></li>
+        <li><a href="news.html">NEWS</a></li>
+        <li><a href="class.html">CLASS</a></li>
+        <li><a href="photo.html">PHOTO</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- 본문 영역 -->
   <main>
-    <!-- 1. HOME 탭 -->
-    <section id="home" class="page-section active">
+    <div class="container">
       <div class="home-grid">
-        <!-- 좌측 컬럼 -->
-        <div class="left-col">
-          <p class="intro-text">
-            This is Architectural &amp; Environmental Acoustics Laboratory (AEAL) in Chonnam National University
-          </p>
-
-          <div class="recruit-box">
-            <strong>대학원 및 학부 연구원 모집</strong>
-            건축음향(소음진동&amp;실내음향)분야에 관심있는<br />
-            학부생의 방문을 진심으로 환영합니다.<br />
-            - 장학금 및 생활보조금 지원<br />
-            - 공대2호관 208호(062-530-1631)
-          </div>
-
-          <ul class="contact-list">
-            <li>-E-mail: <a href="mailto:jkryu@jnu.ac.kr">jkryu@jnu.ac.kr</a></li>
-            <li>-Introduction of LAB [<a href="./lab_intro.pdf" target="_blank">연구실 소개. pdf</a>]</li>
-          </ul>
-
-          <div class="news-block">
-            <h3>NEWS</h3>
-            <ul class="news-list">
-              <li>* 김도경 석박사통합과정: 한국음향학회 학술대회 우수논문발표상 수상(2024)</li>
-              <!-- 새로운 소식은 아래 줄에 같은 형식으로 추가하세요 -->
+        <div class="home-intro">
+          <p class="lead">This is Architectural &amp; Environmental Acoustics Laboratory (AEAL) in Chonnam National University</p>
+          <div class="notice-box">
+            대학원 및 학부 연구원 모집<br>
+            건축음향(소음진동&amp;실내음향)분야에 관심있는 학부생의 방문을 진심으로 환영합니다.
+            <ul>
+              <li>장학금 및 생활보조금 지원</li>
+              <li>공대2호관 208호(062-530-1631)</li>
             </ul>
           </div>
         </div>
-
-        <!-- 우측 컬럼 (공연장 이미지) -->
-        <div class="hero-image-wrap">
-          <!-- GitHub 저장소에 concert_hall.jpg 파일을 함께 올리시면 표시됩니다 -->
-          <img src="./concert_hall.jpg" alt="Architectural & Environmental Acoustics Laboratory Concert Hall" />
-        </div>
+        <img class="hero-img" src="images/hero.jpg" alt="콘서트홀 내부">
       </div>
-    </section>
 
-    <!-- 2. PEOPLE 탭 -->
-    <section id="people" class="page-section sub-content">
-      <h2>PEOPLE</h2>
-      <p><strong>Professor</strong></p>
-      <ul>
-        <li>류종관 (Jongkwan RYU) - 전남대학교 건축학부 교수 (공대2호관 208호 / jkryu@jnu.ac.kr)</li>
-      </ul>
-      <p style="margin-top: 20px;"><strong>Researchers &amp; Students</strong></p>
-      <ul>
-        <li>석·박사통합과정 및 석사과정 연구원 명단을 여기에 입력하세요.</li>
-      </ul>
-    </section>
+      <section>
+        <h3 class="sec">Research Field</h3>
+        <div class="cards">
+          <a class="card" href="research.html"><span class="tag">NOISE &amp; VIBRATION</span><h4>소음진동</h4><p>공동주택 바닥충격음, 환경소음·충격성 소음 평가</p></a>
+          <a class="card" href="research.html"><span class="tag">ROOM ACOUSTICS</span><h4>실내음향</h4><p>공연장·강의실 등 실내 공간의 음향 설계와 평가</p></a>
+          <a class="card" href="research.html"><span class="tag">HUMAN-CENTERED</span><h4>청감·심리음향</h4><p>청감실험 기반의 인간-공간 중심 음환경 평가</p></a>
+        </div>
+      </section>
 
-    <!-- 3. RESEARCH FIELD 탭 -->
-    <section id="research" class="page-section sub-content">
-      <h2>RESEARCH FIELD</h2>
-      <ul>
-        <li><strong>실내음향 (Room Acoustics):</strong> 콘서트홀, 강당 및 다목적 공간 음향 설계·시뮬레이션</li>
-        <li><strong>건축음향 및 차음 (Building Acoustics):</strong> 공동주택 바닥충격음 및 공기전달음 차단 성능 평가</li>
-        <li><strong>환경소음 및 심리음향 (Environmental Noise &amp; Psychoacoustics):</strong> 소음의 주관적 반응·성가심(Annoyance) 평가 및 데이터 기반 예측 모델링</li>
-      </ul>
-    </section>
+      <section>
+        <h3 class="sec">Latest News <a href="news.html" style="float:right;font-size:14px;font-weight:400;">더보기 →</a></h3>
+        <div class="news-item"><time>2026.12</time><div><h4>(최근 소식 제목)</h4><p>news.html 의 내용 중 최근 2~3개를 이곳에 옮겨 적어 주세요.</p></div></div>
+        <div class="news-item"><time>2026.11</time><div><h4>(최근 소식 제목)</h4><p>(간단한 설명)</p></div></div>
+      </section>
+    </div>
 
-    <!-- 4. PROJECT 탭 -->
-    <section id="project" class="page-section sub-content">
-      <h2>PROJECT</h2>
-      <ul>
-        <li>진행 중 및 완료된 주요 연구과제 목록을 여기에 입력하세요.</li>
-      </ul>
-    </section>
-
-    <!-- 5. PUBLICATION 탭 -->
-    <section id="publication" class="page-section sub-content">
-      <h2>PUBLICATION</h2>
-      <ul>
-        <li>주요 SCI 및 KCI 학술지 게재 논문 목록을 여기에 입력하세요.</li>
-      </ul>
-    </section>
-
-    <!-- 6. NEWS 탭 -->
-    <section id="news" class="page-section sub-content">
-      <h2>NEWS</h2>
-      <ul>
-        <li>* 김도경 석박사통합과정: 한국음향학회 학술대회 우수논문발표상 수상(2024)</li>
-      </ul>
-    </section>
-
-    <!-- 7. CLASS 탭 -->
-    <section id="class" class="page-section sub-content">
-      <h2>CLASS</h2>
-      <ul>
-        <li>건축환경 (Architectural Environment)</li>
-        <li>건축음향학 특론</li>
-      </ul>
-    </section>
   </main>
 
-  <footer>
-    &copy; Architectural &amp; Environmental Acoustics Laboratory (AEAL), Chonnam National University. All rights reserved.
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong>Architectural &amp; Environmental Acoustics Laboratory (AEAL)</strong><br>
+        전남대학교 건축학부 · 공대2호관 208호 · Tel. 062-530-1631</div>
+      <div>© <span id="year"></span> AEAL, Chonnam National University</div>
+    </div>
   </footer>
-
-  <!-- 상단 메뉴 클릭 시 페이지 새로고침 없이 부드럽게 탭 전환 -->
-  <script>
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('.page-section');
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        const targetId = link.getAttribute('data-target');
-
-        navLinks.forEach(l => l.classList.remove('active'));
-        sections.forEach(sec => sec.classList.remove('active'));
-
-        link.classList.add('active');
-        document.getElementById(targetId).classList.add('active');
-      });
-    });
-  </script>
+  <script src="js/main.js"></script>
 </body>
 </html>
